@@ -1,0 +1,1 @@
+grep -c tor data/words.txt > answer_tor.txt

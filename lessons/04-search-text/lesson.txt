@@ -1,0 +1,8 @@
+Search and count text
+  grep tor file     show lines containing "tor"      grep -i  ignore case
+  grep -c tor file  COUNT matching lines             grep -v  invert (lines without)
+  wc -l file        count lines                      head -n 3 / tail -n 3  first/last lines
+Every Linux tool reads text and writes text. That's the whole trick.
+
+TASK: ~/learn/data/words.txt is a list of words. Count how many lines contain "tor"
+(lowercase) and save ONLY that number in ~/learn/answer_tor.txt

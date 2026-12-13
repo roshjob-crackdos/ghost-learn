@@ -1,0 +1,9 @@
+Copy, move, delete
+  cp src dest     copy         mv src dest   move OR rename
+  rm file         delete (NO trash can: it's gone)   rm -r dir  deletes a directory
+  ls -l           check results
+Danger: rm has no undo. Read the command twice before pressing Enter.
+
+TASK: go into ~/learn/projects/hello. Copy notes.txt to notes.bak, then
+rename notes.txt to todo.txt. At the end you should have notes.bak and todo.txt,
+with the same contents, and no notes.txt.

@@ -1,0 +1,9 @@
+Make folders and files
+  mkdir name        make a directory       mkdir -p a/b/c  makes the whole path
+  touch file        create an empty file
+  cat file          show a file            nano file   edit a file (Ctrl+O save, Ctrl+X quit)
+  echo text >> f    APPEND a line to f     (a single > would overwrite it)
+Tip: press Tab to auto-complete names; press Up arrow to recall old commands.
+
+TASK: in ~/learn make the directory projects/hello. Inside it, create notes.txt
+containing a line that mentions the word "linux".

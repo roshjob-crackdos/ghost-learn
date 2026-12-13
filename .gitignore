@@ -1,0 +1,4 @@
+# learner scratch space / local state
+learn/
+*.log
+.DS_Store

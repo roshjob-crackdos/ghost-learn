@@ -1,0 +1,1 @@
+mkdir -p projects/hello  then  echo 'I am learning linux' > projects/hello/notes.txt

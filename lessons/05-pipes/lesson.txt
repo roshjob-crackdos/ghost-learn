@@ -1,0 +1,9 @@
+Pipes: chain small tools
+The | symbol feeds one command's output into the next command's input.
+  sort          sort lines          uniq -c   count adjacent duplicates (sort first!)
+  sort -rn      sort numbers, biggest first    awk '{print $1}'  print column 1
+Example pipeline:  cat file | sort | uniq -c | sort -rn | head -3
+Build it one stage at a time: run the first part, look, add the next.
+
+TASK: data/access.log has one request per line; column 1 is the IP address.
+Find the IP that appears MOST often and save just that IP in ~/learn/top_ip.txt

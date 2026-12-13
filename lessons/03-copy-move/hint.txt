@@ -1,0 +1,1 @@
+cd projects/hello; cp notes.txt notes.bak; mv notes.txt todo.txt

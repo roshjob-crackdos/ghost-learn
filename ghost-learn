@@ -1,0 +1,62 @@
+#!/bin/bash
+# ghost-learn: hands-on Linux / terminal / programming tutor for Ghostwire OS
+LESSONS=${GHOSTLEARN_DIR:-/usr/share/ghostlearn/lessons}
+export GHOSTLEARN_LIB=${GHOSTLEARN_LIB:-/usr/share/ghostlearn/lib.sh}
+STATE=${GHOSTLEARN_STATE:-$HOME/.ghostlearn}
+export LEARN=${LEARN:-$HOME/learn}
+mkdir -p "$STATE" "$LEARN"; touch "$STATE/done"
+[ -f "$STATE/current" ] || echo 1 > "$STATE/current"
+mapfile -t DIRS < <(ls -1 "$LESSONS" | sort)
+total=${#DIRS[@]}
+cur=$(cat "$STATE/current")
+if [ -t 1 ]; then B=$(tput bold); G=$(tput setaf 2); R=$(tput setaf 1); C=$(tput setaf 6); N=$(tput sgr0); else B=; G=; R=; C=; N=; fi
+ldir(){ echo "$LESSONS/${DIRS[$(($1-1))]}"; }
+pro_pointer(){
+  echo "That was the free course — lessons 1-5. Ghost Learn Pro (\$19) continues with lessons 6-20:"
+  echo "permissions, Bash scripts, Python, a Git capstone, and project challenges."
+  echo "https://roshjoberts.gumroad.com/l/mjirku"
+}
+show(){
+  local n=$1 d
+  if [ "$n" -gt "$total" ]; then echo; echo "${B}You finished every lesson. You can really code now. Go build something.${N}"; pro_pointer; echo "Run: list to review, goto N to revisit a lesson, reset to start over."; return; fi
+  d=$(ldir "$n")
+  if [ ! -f "$STATE/setup-$n" ]; then
+    [ -f "$d/setup.sh" ] && (cd "$LEARN" && bash "$d/setup.sh")
+    touch "$STATE/setup-$n"
+  fi
+  echo; echo "${B}${C}== Lesson $n of $total ==${N}"; cat "$d/lesson.txt"; echo
+  echo "${B}Work in:${N} cd ~/learn    ${B}Then:${N} check | hint | list  (./ghost-learn.sh check if portable, ghost-learn check if installed)"
+}
+case "${1:-show}" in
+  show) show "$cur" ;;
+  check)
+    n=${2:-$cur}
+    echo "Checking lesson $n..."
+    if (cd "$LEARN" && bash "$(ldir "$n")/check.sh"); then
+      echo "${G}${B}  ✓ Passed!${N}"
+      grep -qx "$n" "$STATE/done" || echo "$n" >> "$STATE/done"
+      if [ "$n" -eq "$cur" ]; then
+        cur=$((n+1)); echo "$cur" > "$STATE/current"
+        if [ "$cur" -gt "$total" ]; then
+          echo; echo "${B}You finished every lesson. You can really code now. Go build something.${N}"; pro_pointer
+        else
+          show "$cur"
+        fi
+      fi
+    else
+      echo "${R}  Not yet. Re-read the task, or try: ghost-learn hint${N}"; exit 1
+    fi ;;
+  hint) cat "$(ldir "$cur")/hint.txt" ;;
+  list)
+    for i in $(seq 1 "$total"); do
+      m="  "; grep -qx "$i" "$STATE/done" && m="${G}✓ ${N}"; [ "$i" -eq "$cur" ] && m="${C}> ${N}"
+      printf "%s%2d. %s\n" "$m" "$i" "$(head -1 "$(ldir "$i")/lesson.txt")"
+    done ;;
+  goto)
+    n=${2:-}; [[ "$n" =~ ^[0-9]+$ ]] && [ "$n" -ge 1 ] && [ "$n" -le "$total" ] || { echo "usage: ghost-learn goto 1-$total"; exit 1; }
+    echo "$n" > "$STATE/current"; cur=$n; show "$n" ;;
+  reset)
+    read -rp "Reset all progress (your ~/learn files are kept)? Type YES: " a
+    [ "$a" = YES ] && rm -rf "$STATE" && echo "Progress reset." ;;
+  *) echo "ghost-learn [show|check|hint|list|goto N|reset]" ;;
+esac

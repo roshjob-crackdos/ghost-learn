@@ -1,0 +1,1 @@
+Run:  whoami > me.txt   (the > sends the command's output into the file)

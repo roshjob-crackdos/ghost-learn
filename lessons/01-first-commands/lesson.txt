@@ -1,0 +1,12 @@
+Your first commands
+The terminal is a conversation: you type a command, press Enter, Linux answers.
+(Open any terminal app — Ctrl+Alt+T works on most Linux desktops.)
+Type these yourself (typing builds muscle memory):
+  pwd         print working directory: where am I?
+  whoami      which user am I?
+  ls          list files here          ls -la  = everything, with details
+  echo hi     print text
+  cd ~/learn  change directory (~ means your home folder)
+Output can be saved to a file with the > operator:   echo hi > hi.txt
+
+TASK: inside ~/learn, save the output of the whoami command into a file called me.txt
